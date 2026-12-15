@@ -1,0 +1,39 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { MAIN_PHONE, MAIN_PHONE_SHORT, BOT } from "../data/contacts";
+const rows = [
+  { title: "Онлайн-курси", text: "STEM-Junior, STEM-Middle та STEM-Senior для дітей з будь-якого міста.", link: "Онлайн-курси" },
+  { title: "Дні народження та майстер-класи", text: "Свято або разове заняття у школі INVENTOR.", link: "Дні народження" },
+  { title: "STEM-садок", text: "Для дітей 4–6 років.", link: "STEM-садок" },
+  { title: "Ліцей та початкова школа", text: "Окремий напрям мережі INVENTOR.", link: "Ліцей" },
+  { title: "Табори на інших канікулах", text: "Осінній «Кіберканікули», весняний і літній.", link: "Усі табори" },
+];
+---
+<section id="formaty" class="section formats" data-rec="R-007">
+  <div class="container">
+    <div class="section-head">
+      <h2>Табори, онлайн і свята</h2>
+    </div>
+    <div class="formats__grid">
+      <article class="camp" aria-labelledby="camp-t">
+        <h3 class="camp__title" id="camp-t">Зимові канікули в Гоґвортсі</h3>
+        <p class="camp__dates"><span>28–30 грудня</span><span>4–8 січня</span></p>
+        <p class="camp__text">Зимовий табір INVENTOR. Адреси та вільні місця підкажемо телефоном або в Telegram.</p>
+        <div class="camp__actions">
+          <a class="btn btn--primary" href={`tel:${MAIN_PHONE.tel}`}>Подзвонити {MAIN_PHONE_SHORT}</a>
+          <a class="btn btn--secondary" href={BOT.href} rel="noopener" target="_blank">Написати в Telegram</a>
+        </div>
+        <FutureLink>Програма табору</FutureLink>
+      </article>
+      <ul class="format-list">
+        {rows.map((r) => (
+          <li class="format">
+            <h3 class="format__title">{r.title}</h3>
+            <p class="format__text">{r.text}</p>
+            <FutureLink class="format__link">{r.link}</FutureLink>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

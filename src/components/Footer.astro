@@ -1,0 +1,46 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { MAIN_PHONE, footerPhones, BOT, CHANNEL, socials } from "../data/contacts";
+const service = ["Повідомити про відсутність", "Напишіть директору", "Часті запитання", "Розклад", "Новини", "Про нас", "Система лояльності"];
+const b2b = ["Франчайзинг", "Робота в INVENTOR", "Корпоративним клієнтам"];
+const legal = ["Юридична інформація", "Політика конфіденційності"];
+---
+<footer class="site-footer" id="footer" data-rec="R-002">
+  <div class="stripe" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="container site-footer__grid">
+    <div class="site-footer__contacts">
+      <h2 class="site-footer__title">Контакти</h2>
+      <p class="site-footer__main"><a href={`tel:${MAIN_PHONE.tel}`}>{MAIN_PHONE.display}</a></p>
+      <p class="site-footer__sub">Загальний номер мережі. Київ: 1 — правий берег, 2 — лівий берег.</p>
+      <dl class="phones">
+        {footerPhones.map((f) => (
+          <div class="phones__row">
+            <dt>{f.city}</dt>
+            <dd>{f.phones.map((ph, i) => <span class="phone"><a href={`tel:${ph.tel}`}>{ph.display}</a>{i < f.phones.length - 1 && ","}</span>)}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="site-footer__sub">Телефони інших міст — у розділі <a href="#zapys">Школи та запис</a>.</p>
+    </div>
+    <div>
+      <h2 class="site-footer__title">Написати</h2>
+      <ul class="site-footer__list">
+        <li><a href={BOT.href} rel="noopener" target="_blank">Telegram-бот</a></li>
+        <li><a href={CHANNEL.href} rel="noopener" target="_blank">{CHANNEL.name}</a></li>
+        {socials.map((s) => <li><a href={s.href} rel="noopener" target="_blank">{s.name}</a></li>)}
+      </ul>
+    </div>
+    <div class="site-footer__quiet">
+      <h2 class="site-footer__title">Батькам і учням</h2>
+      <ul class="site-footer__list">{service.map((s) => <li><FutureLink>{s}</FutureLink></li>)}</ul>
+    </div>
+    <div class="site-footer__quiet">
+      <h2 class="site-footer__title">Партнерам</h2>
+      <ul class="site-footer__list">{b2b.map((s) => <li><FutureLink>{s}</FutureLink></li>)}</ul>
+    </div>
+  </div>
+  <div class="container site-footer__bottom">
+    <p>© INVENTOR, 2026</p>
+    <ul class="site-footer__legal">{legal.map((s) => <li><FutureLink>{s}</FutureLink></li>)}</ul>
+  </div>
+</footer>

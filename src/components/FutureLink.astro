@@ -1,0 +1,8 @@
+---
+// Будущая страница, которой нет в демо (пункт меню, кнопка, курс, ссылка футера).
+// Неактивный элемент с подсказкой вместо ссылки; никогда не ведёт на текущий сайт клиента.
+// Подсказка — одна: ::after из data-note, видна при наведении/фокусе; скринридер читает её один раз в имени элемента.
+interface Props { note?: string; class?: string; }
+const { note = "Розділ у розробці", class: cls } = Astro.props;
+---
+<span class:list={["future-link", cls]} role="link" aria-disabled="true" tabindex="0" data-note={note}><slot /></span>

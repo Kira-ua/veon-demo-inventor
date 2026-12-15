@@ -1,0 +1,46 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { MAIN_PHONE, MAIN_PHONE_SHORT, socials } from "../data/contacts";
+const claims = [
+  { value: "понад 16 років", text: "навчаємо дітей STEM" },
+  { value: "29 адрес", text: "у 14 містах України" },
+  { value: "понад 500", text: "STEM-педагогів" },
+];
+---
+<section id="merezha" class="section network">
+  <div class="container">
+    <h2>Мережа INVENTOR</h2>
+    <ul class="claims">
+      {claims.map((c, i) => (
+        <li class="claim" style={`--i:${i}`}>
+          <span class="claim__value">{c.value}</span>
+          <span class="claim__text">{c.text}</span>
+        </li>
+      ))}
+    </ul>
+    <div class="network__cols">
+      <div>
+        <h3>Олімпіади та змагання</h3>
+        <p>Готуємо учнів до Всесвітньої олімпіади з робототехніки, FIRST LEGO League та чемпіонатів Minecraft: Education Edition.</p>
+      </div>
+      <div>
+        <h3>Партнери</h3>
+        <p>Мала академія наук України, FIRST LEGO League Україна, ies.org.ua, robotica.in.ua.</p>
+      </div>
+      <div>
+        <h3>Подивіться, як проходять заняття</h3>
+        <ul class="social-links">
+          {socials.slice(0, 3).map((s) => <li><a href={s.href} rel="noopener" target="_blank">{s.name}</a></li>)}
+        </ul>
+        <FutureLink>Відгуки батьків</FutureLink>
+      </div>
+    </div>
+    <div class="network__final">
+      <p class="network__try">Прийди та спробуй!</p>
+      <div class="network__actions">
+        <a class="btn btn--primary btn--lg" href="#zapys" data-rec="R-004">Записатися</a>
+        <a class="btn btn--on-dark btn--lg" href={`tel:${MAIN_PHONE.tel}`}>Подзвонити {MAIN_PHONE_SHORT}</a>
+      </div>
+    </div>
+  </div>
+</section>

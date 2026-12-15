@@ -1,0 +1,12 @@
+---
+// Оригінальний логотип клієнта: кроп зі скриншота поточного сайту (scripts/crop-logo.mjs), 700 × 128 px (@2x).
+interface Props { class?: string; }
+const { class: cls } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+<a class:list={["logo", cls]} href="#top" aria-label="INVENTOR STEM-школа — на початок сторінки">
+  <picture>
+    <source srcset={`${base}img/inventor-logo.webp`} type="image/webp" />
+    <img src={`${base}img/inventor-logo.png`} width="350" height="64" alt="INVENTOR STEM-школа" fetchpriority="high" decoding="async" />
+  </picture>
+</a>

@@ -1,0 +1,31 @@
+---
+import BrickWall from "./BrickWall.astro";
+import ScaleTicks from "./ScaleTicks.astro";
+import { groups } from "../data/courses";
+import { MAIN_PHONE, MAIN_PHONE_SHORT } from "../data/contacts";
+---
+<section id="hero" class="hero" data-rec="R-001,W-R001,S-R003,MA-R006">
+  <div class="container hero__grid">
+    <h1 class="hero__title" data-rec="W-R001">STEM-школа для дітей від 1 до 16 років</h1>
+    <p class="hero__lead">LEGO, робототехніка, програмування та Minecraft Education у 29 адресах INVENTOR у 14 містах України. Оберіть вік дитини, і ми підкажемо курс і найближчу школу.</p>
+    <div class="hero__actions">
+      <a class="btn btn--primary btn--lg" href="#zapys" data-rec="R-004">Записатися</a>
+      <a class="btn btn--secondary btn--lg" href={`tel:${MAIN_PHONE.tel}`}>Подзвонити {MAIN_PHONE_SHORT}</a>
+    </div>
+    <div class="hero__scale scale" data-rec="R-003">
+      <BrickWall variant="hero" />
+      <ScaleTicks />
+      <ul class="ruler" aria-label="Вік дитини">
+        {groups.map((g, i) => (
+          <li class:list={["ruler__seg", `ruler__seg--${g.tone}`]} style={`--span:${g.to - g.from};--n:${i}`}>
+            <a class="ruler__btn" href="#kursy" data-pick-group={g.id}>
+              <span class="ruler__title">{g.num}<span class="ruler__unit"> років</span></span>
+              <span class="ruler__note">{g.short}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <p class="hero__note">Зимові канікули в Гоґвортсі: <strong>28–30 грудня та 4–8 січня</strong>. <a href="#formaty">Про табір</a></p>
+  </div>
+</section>

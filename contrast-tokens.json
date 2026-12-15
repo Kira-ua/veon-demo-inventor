@@ -1,0 +1,16 @@
+{
+  "_note": "Пари кольорів головної INVENTOR для contrast_check.py; значення — з src/styles/tokens.css (design/concept.md §8.3).",
+  "color": { "semantic": {
+    "paper": "#F4F6F9", "paper-2": "#E6EBF1", "ink": "#0F1B2D", "ink-muted": "#4A5568",
+    "yellow": "#FEE74C", "blue": "#006FB9", "blue-press": "#005A96", "green": "#02AC4F",
+    "red": "#E3101A", "red-press": "#C20D16", "on-action": "#FFFDF6"
+  } },
+  "contrast-pairs": [
+    ["ink", "paper"], ["ink-muted", "paper"], ["ink", "paper-2"], ["ink-muted", "paper-2"],
+    ["ink", "yellow"], ["ink-muted", "yellow"], ["blue", "paper"],
+    ["paper", "blue"], ["paper", "blue-press"], ["ink", "green"],
+    ["yellow", "ink"], ["paper", "ink"],
+    ["on-action", "red"], ["on-action", "red-press"],
+    ["yellow", "ink", "large"], ["red", "yellow", "large"], ["red", "ink", "large"], ["ink", "paper", "large"]
+  ]
+}

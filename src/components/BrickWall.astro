@@ -1,0 +1,18 @@
+---
+// «Стіна цеглинок»: кожен курс — цеглинка на шкалі віку 1–16, колір = вікова група. Декоративна (дублює список курсів).
+import { courses, groups, pos, packLanes } from "../data/courses";
+interface Props { variant: "hero" | "kursy"; }
+const { variant } = Astro.props;
+const packed = packLanes(courses);
+const lanes = Math.max(...packed.map((p) => p.lane)) + 1;
+const tone = (g: string) => groups.find((x) => x.id === g)?.tone ?? "a";
+---
+<div class:list={["wall", `wall--${variant}`]} style={`--lanes:${lanes}`} aria-hidden="true" data-wall>
+  {packed.map(({ course, lane }, i) => (
+    <span
+      class:list={["brick", `brick--${tone(course.group)}`]}
+      data-group={course.group}
+      style={`--x:${pos(course.from).toFixed(4)};--w:${(pos(course.to) - pos(course.from)).toFixed(4)};--lane:${lane};--i:${i}`}
+    ></span>
+  ))}
+</div>

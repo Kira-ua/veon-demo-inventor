@@ -1,0 +1,73 @@
+---
+import BrickWall from "./BrickWall.astro";
+import ScaleTicks from "./ScaleTicks.astro";
+import FutureLink from "./FutureLink.astro";
+import { courses, groups, interests, pos } from "../data/courses";
+const DEFAULT = "6-10";
+---
+<section id="kursy" class="section kursy" data-rec="R-003,R-007">
+  <div class="container">
+    <div class="section-head">
+      <h2>Курси за віком дитини</h2>
+      <p class="section-head__lead">Кожен курс стоїть на шкалі віку своєю цеглинкою. Оберіть групу, і побачите, що підходить вашій дитині зараз і куди рости далі.</p>
+    </div>
+
+    <div class="kursy__board scale">
+      <BrickWall variant="kursy" />
+      <ScaleTicks />
+      <div class="ruler ruler--tabs" role="tablist" aria-label="Вікова група" data-tabs hidden>
+        {groups.map((g) => (
+          <button
+            type="button"
+            role="tab"
+            class:list={["ruler__seg", "ruler__btn", `ruler__seg--${g.tone}`]}
+            style={`--span:${g.to - g.from}`}
+            id={`tab-${g.id}`}
+            aria-controls={`grupa-${g.id}`}
+            aria-selected={g.id === DEFAULT ? "true" : "false"}
+            tabindex={g.id === DEFAULT ? 0 : -1}
+            data-group={g.id}
+          >
+            <span class="ruler__title">{g.num}<span class="ruler__unit"> років</span></span>
+            <span class="ruler__note">{g.short}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    {groups.map((g) => {
+      const list = courses.filter((c) => c.group === g.id);
+      return (
+        <div class:list={["panel", `panel--${g.tone}`]} id={`grupa-${g.id}`} role="tabpanel" aria-labelledby={`tab-${g.id}`} data-panel={g.id} data-default={g.id === DEFAULT ? "" : undefined}>
+          <h3 class="panel__title">{g.title}, {g.note}</h3>
+          <div class="panel__groups">
+            {interests.map((it) => {
+              const rows = list.filter((c) => c.interest === it.id);
+              if (!rows.length) return null;
+              return (
+                <div class="interest">
+                  <h4 class="interest__title">{it.title}</h4>
+                  <ul class="courses">
+                    {rows.map((c, i) => (
+                      <li class="course" style={`--i:${i}`}>
+                        <span class="course__name"><FutureLink>{c.name}</FutureLink></span>
+                        <span class="course__age">{c.label}</span>
+                        <span class="course__track" aria-hidden="true"><span class="course__bar" style={`--x:${pos(c.from).toFixed(4)};--w:${(pos(c.to) - pos(c.from)).toFixed(4)}`}></span></span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+          <div class="panel__actions">
+            <a class="btn btn--primary" href="#zapys" data-rec="R-004">Записатися в групу {g.title}</a>
+            <a class="text-link" href="#yak-navchayemo">Як проходить заняття</a>
+            <FutureLink>Усі курси {g.title}</FutureLink>
+          </div>
+        </div>
+      );
+    })}
+    <p class="kursy__price">Ціни та розклад вашої школи підкажемо телефоном або в Telegram. <FutureLink>Ціни</FutureLink></p>
+  </div>
+</section>

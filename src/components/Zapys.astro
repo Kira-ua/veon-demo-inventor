@@ -1,0 +1,65 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { cities, cityPrimaryPhone, addressesWord, MAIN_PHONE, BOT } from "../data/contacts";
+---
+<section id="zapys" class="section zapys" data-rec="R-003,R-004">
+  <div class="container zapys__grid">
+    <div class="zapys__pick">
+      <h2>Оберіть місто — і запишіться у найближчу школу</h2>
+      <ul class="chips" aria-label="Місто">
+        {cities.map((c) => (
+          <li><a class="chip" href={`#misto-${c.id}`} data-city={c.id} data-phone={cityPrimaryPhone(c).tel}>{c.name}<span class="chip__count">{c.schools.length}</span></a></li>
+        ))}
+      </ul>
+      <p class="zapys__online">Немає вашого міста? <a href="#formaty">Навчайтеся онлайн</a></p>
+    </div>
+
+    <div class="zapys__result">
+      <div class="common" data-rec="R-004">
+        <p class="common__hint" data-city-hint>Оберіть місто, щоб побачити адреси та телефон школи. Або зв’яжіться з нами одразу:</p>
+        <div class="common__row">
+          <span class="common__label">Загальний номер мережі <a href={`tel:${MAIN_PHONE.tel}`}>{MAIN_PHONE.display}</a></span>
+          <a class="btn btn--primary" href={`tel:${MAIN_PHONE.tel}`}>Подзвонити</a>
+          <a class="btn btn--secondary" href={BOT.href} rel="noopener" target="_blank">Telegram</a>
+        </div>
+      </div>
+      <div class="cities" data-cities>
+        {cities.map((c) => {
+          const main = cityPrimaryPhone(c);
+          const isKyiv = c.id === "kyiv";
+          const general = !isKyiv && main.tel === MAIN_PHONE.tel;
+          return (
+            <article class="city" id={`misto-${c.id}`} data-city-panel={c.id} data-general={general ? "" : undefined} aria-labelledby={`misto-${c.id}-t`}>
+              <h3 class="city__title" id={`misto-${c.id}-t`}>{c.name}<span class="city__count">{addressesWord(c.schools.length)}</span></h3>
+              <div class="city__actions">
+                <a class="btn btn--primary" href={`tel:${main.tel}`}>Подзвонити {main.display}</a>
+                <a class="btn btn--secondary" href={BOT.href} rel="noopener" target="_blank">Написати в Telegram</a>
+                {general && <span class="city__general">Загальний номер мережі</span>}
+              </div>
+              {isKyiv && <p class="city__ivr">Після з’єднання натисніть 1 — правий берег, 2 — лівий берег.</p>}
+              <ul class:list={["addresses", { "addresses--cols": c.schools.length > 4 }]}>
+                {c.schools.map((s) => (
+                  <li class="address">
+                    <span class="address__street">{s.address}</span>
+                    {s.phones.length > 0 && (
+                      <span class="address__phones">
+                        {s.phones.map((ph, i) => <span class="phone"><a href={`tel:${ph.tel}`}>{ph.display}</a>{i < s.phones.length - 1 && ","}</span>)}
+                      </span>
+                    )}
+                    {s.phones.length === 0 && !isKyiv && (
+                      <span class="address__note">Власного номера школи на сайті немає. <a href={`tel:${MAIN_PHONE.tel}`}>Загальний номер мережі {MAIN_PHONE.display}</a> або Telegram.</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+              {c.extra && <p class="city__extra"><a href={c.extra.href} rel="noopener" target="_blank">{c.extra.label}</a></p>}
+            </article>
+          );
+        })}
+      </div>
+      <div class="zapys__common">
+        <p class="zapys__price">Ціни та розклад підкажемо телефоном або в Telegram. <FutureLink>Ціни</FutureLink> <FutureLink>Усі школи на карті</FutureLink></p>
+      </div>
+    </div>
+  </div>
+</section>

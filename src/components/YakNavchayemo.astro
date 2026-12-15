@@ -1,0 +1,24 @@
+---
+const facts = [
+  { value: "до 10–12 дітей", text: "у групі", wide: false },
+  { value: "від 45 хв до 2,5 год", text: "триває одне заняття", wide: true },
+  { value: "LEGO Education та Minecraft Education", text: "інструменти навчання разом із класичним LEGO", wide: true },
+  { value: "від Scratch Junior до Python і C#", text: "мови програмування: Scratch Junior, Scratch 3.0, MakeCode, JavaScript, C#, Python", wide: false },
+];
+---
+<section id="yak-navchayemo" class="section how" data-rec="R-007">
+  <div class="container">
+    <div class="section-head">
+      <h2>Як проходить заняття</h2>
+      <p class="section-head__lead">Навчання через гру з LEGO та Minecraft Education. Готуємо до олімпіад і змагань з робототехніки та Minecraft.</p>
+    </div>
+    <ul class="facts">
+      {facts.map((f, i) => (
+        <li class:list={["fact", { "fact--wide": f.wide }]} style={`--i:${i}`}>
+          <span class="fact__value">{f.value}</span>
+          <span class="fact__text">{f.text}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

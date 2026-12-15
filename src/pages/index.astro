@@ -1,0 +1,62 @@
+---
+// Головна INVENTOR (design/concept.md §8): hero → kursy → zapys → yak-navchayemo → formaty → merezha → footer.
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Kursy from "../components/Kursy.astro";
+import Zapys from "../components/Zapys.astro";
+import YakNavchayemo from "../components/YakNavchayemo.astro";
+import Formaty from "../components/Formaty.astro";
+import Merezha from "../components/Merezha.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import { MAIN_PHONE, BOT, cities } from "../data/contacts";
+
+const title = "STEM-школа INVENTOR для дітей від 1 до 16 років";
+const description = "LEGO, робототехніка, програмування та Minecraft Education для дітей від 1 до 16 років. 29 адрес у 14 містах України. Запис за телефоном або в Telegram.";
+
+// W-R003: JSON-LD — лише дані з veon/client.json (телефон, соцмережі, населені пункти); без рейтингів і відгуків.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "EducationalOrganization",
+      "@id": "#organization",
+      name: "INVENTOR",
+      alternateName: "STEM-школа INVENTOR",
+      description,
+      telephone: MAIN_PHONE.display,
+      // S-R009: чотири офіційні акаунти з client.json (socials, confirmed)
+      sameAs: [
+        "https://www.instagram.com/stem_inventor_kyiv/",
+        "https://www.facebook.com/KyivInventor",
+        "https://www.youtube.com/channel/UCwYXUHUNyjOcmlm2EQjmuCw",
+        "https://www.tiktok.com/@stem_inventor_kyiv",
+      ],
+      contactPoint: [
+        { "@type": "ContactPoint", telephone: MAIN_PHONE.display, contactType: "customer service", availableLanguage: "uk" },
+        { "@type": "ContactPoint", url: BOT.href, contactType: "customer support", availableLanguage: "uk" },
+      ],
+      areaServed: cities.map((c) => ({ "@type": "City", name: c.name })),
+    },
+    { "@type": "WebSite", name: "STEM-школа INVENTOR", inLanguage: "uk", publisher: { "@id": "#organization" } },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} data-rec="W-R003,S-R009" />
+    <meta name="veon-rec" content="W-R001, W-R002, W-R003, W-R004, S-R009" data-rec="W-R001,W-R002,W-R003,W-R004,S-R009" />
+  </Fragment>
+  <Header slot="header" />
+  <Hero />
+  <Kursy />
+  <Zapys />
+  <YakNavchayemo />
+  <Formaty />
+  <Merezha />
+  <Fragment slot="footer">
+    <Footer />
+    <MobileBar />
+  </Fragment>
+</Base>

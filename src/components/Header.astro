@@ -1,0 +1,41 @@
+---
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import { MAIN_PHONE, MAIN_PHONE_SHORT, BOT } from "../data/contacts";
+const nav = [
+  { href: "#kursy", label: "Курси" },
+  { href: "#zapys", label: "Школи та запис" },
+  { href: "#yak-navchayemo", label: "Як навчаємо" },
+  { href: "#formaty", label: "Табори та онлайн" },
+  { href: "#merezha", label: "Про мережу" },
+];
+---
+<header class="site-header" id="header" data-rec="R-002">
+  <div class="container site-header__row">
+    <Logo />
+    <nav class="site-nav" aria-label="Головне меню">
+      <ul>
+        {nav.map((n) => <li><a href={n.href} data-nav>{n.label}</a></li>)}
+        <li><FutureLink>Ціни</FutureLink></li>
+      </ul>
+    </nav>
+    <a class="site-header__phone" href={`tel:${MAIN_PHONE.tel}`}>{MAIN_PHONE_SHORT}</a>
+    <a class="btn btn--primary btn--compact site-header__cta" href="#zapys" data-rec="R-004">Записатися</a>
+    <details class="menu" data-menu>
+      <summary class="menu__toggle"><span class="menu__icon" aria-hidden="true"></span><span class="menu__open-label">Меню</span><span class="menu__close-label">Закрити</span></summary>
+      <div class="menu__panel">
+        <nav aria-label="Меню розділів">
+          <ul class="menu__list">
+            {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+            <li><FutureLink>Ціни</FutureLink></li>
+          </ul>
+        </nav>
+        <p class="menu__title">Зв’язатися</p>
+        <div class="menu__actions">
+          <a class="btn btn--primary btn--block" href={`tel:${MAIN_PHONE.tel}`}>Подзвонити {MAIN_PHONE_SHORT}</a>
+          <a class="btn btn--secondary btn--block" href={BOT.href} rel="noopener" target="_blank">Написати в Telegram</a>
+        </div>
+      </div>
+    </details>
+  </div>
+</header>

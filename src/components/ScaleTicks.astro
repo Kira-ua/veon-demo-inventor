@@ -1,0 +1,11 @@
+---
+// Шкала віку 1–16: позначки років над лінійкою.
+import { SCALE_MIN, SCALE_MAX, pos } from "../data/courses";
+const ages = Array.from({ length: SCALE_MAX - SCALE_MIN + 1 }, (_, i) => SCALE_MIN + i);
+const key = new Set([1, 6, 10, 16]);
+---
+<div class="ticks" aria-hidden="true">
+  {ages.map((a) => (
+    <span class:list={["tick", { "tick--key": key.has(a), "tick--first": a === SCALE_MIN, "tick--last": a === SCALE_MAX }]} style={`--x:${pos(a).toFixed(4)}`} data-age={a}></span>
+  ))}
+</div>

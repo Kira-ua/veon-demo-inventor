@@ -1,0 +1,80 @@
+/* Hallmark · shape: Index-First · genre: editorial · theme: custom · job: book · idea: "Сторінка зібрана з модулів, як логотип INVENTOR; головний модуль — лінійка віку 1→16" · vibe: "модульна, яскрава, інженерна, доросла до дітей"
+ * paper: #F4F6F9 · accent: #E3101A · display: Unbounded · body: Commissioner · hero: H1 зліва, над лінійкою віку цеглинки всіх курсів, лінійка на всю ширину з трьох кольорових сегментів-кнопок, червона «Записатися» · nav: жовта смуга-поле, логотип зливається з нею · footer: контакти міст першими, модульна смуга кольорів · imagery: none · signature: лінійка віку 1→16, на якій стоять усі курси
+ * axes: light/display-wide/chromatic-red · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V5 · weakest: E, many small controls (chips, tabs, segments); one shared control style for all of them, 44 px minimum */
+/* Hallmark · waive 39b · a.ruler__btn at 88 px are the three age segments of the signature scale, every other button stands 44 to 52 px · the segments are the scale itself, so their height carries the group label and class range readable at arm length */
+/* Hallmark · dismissed 49 · every .btn label carries white-space: nowrap in site.css, and the render tier at eight widths finds no wrapped button */
+/* Hallmark · dismissed 42 · footer shape is decided in concept §5: city phones first in a wide column, quiet service and partner lists after, modular brand stripe on top */
+/* INVENTOR — design tokens. Source: design/concept.md (veon-concept: colors, fonts; §8.3–8.4, §8.11). */
+:root {
+  /* palette (concept §8.3) */
+  --color-paper: #F4F6F9;
+  --color-paper-2: #E6EBF1;
+  --color-ink: #0F1B2D;
+  --color-ink-muted: #4A5568;
+  --color-yellow: #FEE74C;
+  --color-blue: #006FB9;
+  --color-green: #02AC4F;
+  --color-red: #E3101A;
+  --color-red-press: #C20D16;
+  --color-blue-press: #005A96;
+  --color-on-action: #FFFDF6; /* warm near-white: 4.74:1 on --color-red */
+  --color-line: #C5CFDB;
+  --color-ink-line: #3A4A60;
+
+  /* base roles (names of the demo base) */
+  --color-bg: var(--color-paper);
+  --color-text: var(--color-ink);
+  --color-accent: var(--color-red);
+  --color-focus: var(--color-ink);
+  --color-focus-on-dark: var(--color-yellow);
+
+  /* age groups: colour = group */
+  --group-a: var(--color-yellow);
+  --group-b: var(--color-blue);
+  --group-c: var(--color-green);
+
+  /* type (concept §8.4) */
+  --font-display: "Unbounded", "Unbounded Fallback", system-ui, sans-serif;
+  --font-body: "Commissioner", "Commissioner Fallback", system-ui, sans-serif;
+  --display-tracking: -0.01em;
+  --fs-h1: clamp(2.125rem, 1.43rem + 2.857vw, 4rem);
+  --fs-h2: clamp(1.75rem, 1.286rem + 1.905vw, 3rem);
+  --fs-h3: clamp(1.125rem, 1.03rem + 0.381vw, 1.375rem);
+  --fs-body: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  --fs-small: 0.875rem;
+  --fs-fact: clamp(1.625rem, 1.21rem + 1.714vw, 2.75rem);
+  --lh-h1: 1.05;
+  --lh-h2: 1.1;
+  --lh-h3: 1.2;
+  --lh-body: 1.55;
+  --lh-small: 1.4;
+
+  /* space: 8 px module (4/8/12/16/24/40/64/96/144) */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2.5rem;
+  --s-7: 4rem;
+  --s-8: 6rem;
+  --s-9: 9rem;
+  --section-y: clamp(4rem, 2.4rem + 6.4vw, 8rem);
+  --space: clamp(1.25rem, 5vw, 5rem);
+  --container: 1360px;
+  --radius: 4px;
+  --tap: 44px;
+  --header-h: 72px;
+  --bar-h: 64px;
+
+  /* motion (concept §8.6) */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur-fast: 120ms;
+  --dur: 220ms;
+  --dur-slow: 420ms;
+}
+
+@media (min-width: 1200px) {
+  :root { --header-h: 88px; }
+}

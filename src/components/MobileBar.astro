@@ -1,0 +1,8 @@
+---
+import { MAIN_PHONE, BOT } from "../data/contacts";
+---
+<nav class="mbar" aria-label="Швидкий зв’язок" data-mbar data-rec="R-004">
+  <a class="mbar__item mbar__item--primary" href="#zapys">Записатися</a>
+  <a class="mbar__item" href={`tel:${MAIN_PHONE.tel}`} data-mbar-phone>Подзвонити</a>
+  <a class="mbar__item" href={BOT.href} rel="noopener" target="_blank">Telegram</a>
+</nav>
